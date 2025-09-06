@@ -1,0 +1,533 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Twitter Clone</title>
+    <link rel="icon" type="image/png" href="Twitter-Emblem.png">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* Hide scrollbars but keep functionality */
+        .hide-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .hide-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+</head>
+<body class="bg-black text-white">
+    <!-- Main Container -->
+    <div class="min-h-screen mx-auto">
+        <!-- Left Sidebar - Fixed -->
+        <div class="fixed top-0 left-[calc(50%-700px)] w-[275px] h-screen flex flex-col py-2 px-4">
+            <!-- Logo -->
+            <div class="p-3">
+                <svg viewBox="0 0 24 24" class="h-8 w-8 fill-current">
+                    <g><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"></path></g>
+                </svg>
+            </div>
+
+            <!-- Navigation -->
+            <nav class="flex flex-col">
+                <a href="#" class="flex items-center p-3 rounded-full hover:bg-gray-900 transition-colors">
+                    <svg viewBox="0 0 24 24" class="h-7 w-7 fill-current">
+                        <path d="M21.591 7.146L12.52 1.157c-.316-.21-.724-.21-1.04 0l-9.071 5.99c-.26.173-.409.456-.409.757v13.183c0 .502.418.913.929.913h6.638c.511 0 .929-.41.929-.913v-7.075h3.008v7.075c0 .502.418.913.929.913h6.638c.511 0 .929-.41.929-.913V7.904c0-.301-.158-.584-.408-.758zM19 20l-5 .047V12c0-.502-.418-.913-.929-.913H10.93c-.511 0-.929.41-.929.913v8.046L5 20V8.619l7-4.623 7 4.623V20z"></path>
+                    </svg>
+                    <span class="text-xl ml-5">Home</span>
+                </a>
+                
+                <a href="#" class="flex items-center p-3 rounded-full hover:bg-gray-900 transition-colors">
+                    <svg viewBox="0 0 24 24" class="h-7 w-7 fill-current">
+                        <path d="M10.25 3.75c-3.59 0-6.5 2.91-6.5 6.5s2.91 6.5 6.5 6.5c1.795 0 3.419-.726 4.596-1.904 1.178-1.177 1.904-2.801 1.904-4.596 0-3.59-2.91-6.5-6.5-6.5zm-8.5 6.5c0-4.694 3.806-8.5 8.5-8.5s8.5 3.806 8.5 8.5c0 1.986-.682 3.815-1.824 5.262l4.781 4.781-1.414 1.414-4.781-4.781c-1.447 1.142-3.276 1.824-5.262 1.824-4.694 0-8.5-3.806-8.5-8.5z"></path>
+                    </svg>
+                    <span class="text-xl ml-5">Explore</span>
+                </a>
+
+                <a href="#" class="flex items-center p-3 rounded-full hover:bg-gray-900 transition-colors">
+                    <svg viewBox="0 0 24 24" class="h-7 w-7 fill-current">
+                        <path d="M19.993 9.042C19.48 5.017 16.054 2 11.996 2s-7.49 3.021-7.999 7.051L2.866 18.63c-.091.485.213.97.712 1.12.500.149 1.023-.066 1.21-.527l1.574-3.87c1.28 1.307 3.129 2.147 5.634 2.147 2.505 0 4.354-.84 5.634-2.147l1.574 3.87c.187.461.71.676 1.21.527.499-.15.803-.635.712-1.12l-1.133-9.588zM12 15.5c-3.866 0-7-3.134-7-7s3.134-7 7-7 7 3.134 7 7-3.134 7-7 7z"></path>
+                    </svg>
+                    <span class="text-xl ml-5">Notifications</span>
+                </a>
+
+                <a href="#" class="flex items-center p-3 rounded-full hover:bg-gray-900 transition-colors">
+                    <svg viewBox="0 0 24 24" class="h-7 w-7 fill-current">
+                        <path d="M1.998 5.5c0-1.381 1.119-2.5 2.5-2.5h15c1.381 0 2.5 1.119 2.5 2.5v13c0 1.381-1.119 2.5-2.5 2.5h-15c-1.381 0-2.5-1.119-2.5-2.5v-13zm2.5-.5c-.276 0-.5.224-.5.5v2.764l8 3.638 8-3.636V5.5c0-.276-.224-.5-.5-.5h-15zm15.5 5.463l-8 3.636-8-3.638V18.5c0 .276.224.5.5.5h15c.276 0 .5-.224.5-.5v-8.037z"></path>
+                    </svg>
+                    <span class="text-xl ml-5">Messages</span>
+                </a>
+
+                <a href="#" class="flex items-center p-3 rounded-full hover:bg-gray-900 transition-colors">
+                    <svg viewBox="0 0 24 24" class="h-7 w-7 fill-current">
+                        <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"></path>
+                    </svg>
+                    <span class="text-xl ml-5">Grok</span>
+                </a>
+
+                <a href="#" class="flex items-center p-3 rounded-full hover:bg-gray-900 transition-colors">
+                    <svg viewBox="0 0 24 24" class="h-7 w-7 fill-current">
+                        <path d="M7.501 19.917L7.471 21H.472l.029-1.083c.137-5.074 2.073-8.109 5.23-8.109 3.139 0 5.076 3.035 5.212 8.109zm1.34.166l-.03-1.083c-.138-5.074-2.073-8.109-5.211-8.109C.471 10.891 0 13.357 0 15v6h8.812zM16.5 19.917L16.47 21H9.471l.029-1.083c.137-5.074 2.073-8.109 5.23-8.109 3.139 0 5.076 3.035 5.212 8.109zm1.34.166l-.03-1.083c-.138-5.074-2.073-8.109-5.211-8.109-3.128 0-3.599 2.466-3.599 4.109v6h8.812z"></path>
+                    </svg>
+                    <span class="text-xl ml-5">Communities</span>
+                </a>
+
+                <a href="#" class="flex items-center p-3 rounded-full hover:bg-gray-900 transition-colors">
+                    <svg viewBox="0 0 24 24" class="h-7 w-7 fill-current">
+                        <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"></path>
+                    </svg>
+                    <span class="text-xl ml-5">Premium</span>
+                </a>
+
+                <a href="#" class="flex items-center p-3 rounded-full hover:bg-gray-900 transition-colors">
+                    <svg viewBox="0 0 24 24" class="h-7 w-7 fill-current">
+                        <path d="M15.704 8.99c.457-.05.891-.17 1.296-.35-.302.45-.685.84-1.125 1.15.004.1.006.19.006.29 0 2.94-2.269 6.32-6.421 6.32-1.274 0-2.46-.37-3.459-1 .177.02.357.03.539.03 1.057 0 2.03-.35 2.803-.95-.988-.02-1.821-.66-2.109-1.54.138.03.28.04.425.04.206 0 .405-.03.595-.08-1.033-.2-1.811-1.1-1.811-2.18v-.03c.305.17.652.27 1.023.28-.606-.4-1.004-1.08-1.004-1.85 0-.4.111-.78.305-1.11 1.113 1.34 2.775 2.22 4.652 2.32-.038-.17-.058-.33-.058-.51 0-1.23 1.01-2.22 2.256-2.22.649 0 1.235.27 1.647.7.514-.1.997-.28 1.433-.54-.168.52-.526.96-.992 1.23zM2 21h15c3.314 0 6-2.686 6-6V9c0-3.314-2.686-6-6-6H2v18z"></path>
+                    </svg>
+                    <span class="text-xl ml-5">Verified Orgs</span>
+                </a>
+
+                <a href="#" class="flex items-center p-3 rounded-full hover:bg-gray-900 transition-colors">
+                    <svg viewBox="0 0 24 24" class="h-7 w-7 fill-current">
+                        <path d="M5.651 19h12.698c-.337-1.8-1.023-3.21-1.945-4.19C15.318 13.65 13.838 13 12 13s-3.317.65-4.404 1.81c-.922.98-1.608 2.39-1.945 4.19zm.486-5.56C7.627 11.85 9.648 11 12 11s4.373.85 5.863 2.44c1.477 1.58 2.366 3.8 2.632 6.46l.11 1.1H3.395l.11-1.1c.266-2.66 1.155-4.88 2.632-6.46zM12 4c-1.105 0-2 .9-2 2s.895 2 2 2 2-.9 2-2-.895-2-2-2zM8 6c0-2.21 1.791-4 4-4s4 1.79 4 4-1.791 4-4 4-4-1.79-4-4z"></path>
+                    </svg>
+                    <span class="text-xl ml-5">Profile</span>
+                </a>
+
+                <a href="#" class="flex items-center p-3 rounded-full hover:bg-gray-900 transition-colors">
+                    <svg viewBox="0 0 24 24" class="h-7 w-7 fill-current">
+                        <path d="M3.75 12c0-4.56 3.69-8.25 8.25-8.25s8.25 3.69 8.25 8.25-3.69 8.25-8.25 8.25S3.75 16.56 3.75 12zM12 1.75C6.34 1.75 1.75 6.34 1.75 12S6.34 22.25 12 22.25 22.25 17.66 22.25 12 17.66 1.75 12 1.75zm-4.75 11.5c.69 0 1.25-.56 1.25-1.25s-.56-1.25-1.25-1.25S6 11.31 6 12s.56 1.25 1.25 1.25zm9.5 0c.69 0 1.25-.56 1.25-1.25s-.56-1.25-1.25-1.25-1.25.56-1.25 1.25.56 1.25 1.25 1.25zM13.25 12c0 .69-.56 1.25-1.25 1.25s-1.25-.56-1.25-1.25.56-1.25 1.25-1.25 1.25.56 1.25 1.25z"></path>
+                    </svg>
+                    <span class="text-xl ml-5">More</span>
+                </a>
+            </nav>
+
+            <!-- Post Button -->
+            <button class="bg-[#eff2f0] hover:bg-[#dedee4]  rounded-full py-3.5 px-8 text-lg font-bold text-black mt-4">
+                Post
+            </button>
+
+            <!-- Profile Button -->
+            <button class="mt-auto mb-4 flex items-center p-3 rounded-full hover:bg-gray-900 transition-colors">
+                <img src="musakhan.jpg" alt="Profile" class="w-10 h-10 rounded-full">
+                <div class="ml-3 text-left flex-grow">
+                    <div class="font-bold">Musa Khan</div>
+                    <div class="text-gray-500">@MusaKhan693746</div>
+                </div>
+                <svg viewBox="0 0 24 24" class="h-5 w-5 fill-current">
+                    <path d="M3 12c0-1.1.9-2 2-2s2 .9 2 2-.9 2-2 2-2-.9-2-2zm9 2c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2zm7 0c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2z"></path>
+                </svg>
+            </button>
+        </div>
+
+        <!-- Main Content - Scrollable -->
+        <div class="w-[600px] min-h-screen mx-auto border-x border-gray-800 relative" style="margin-left: calc(50% - 300px);">
+            <div class="hide-scrollbar h-screen overflow-y-auto">
+                <!-- Header -->
+                <header class="sticky bg-black/80 backdrop-blur-md z-10">
+                    <div class="px-4">
+                    </div>
+                    <div class="flex border-b border-gray-800">
+                        <button class="flex-1 hover:bg-gray-800/50 py-4 relative font-bold">
+                            For you
+                            <div class="absolute bottom-0 left-1/2 w-14 h-1 bg-[#1d9bf0] transform -translate-x-1/2"></div>
+                        </button>
+                        <button class="flex-1 hover:bg-gray-800/50 py-4 text-gray-500">
+                            Following
+                        </button>
+                    </div>
+                </header>
+
+                <!-- Tweet Composer -->
+                <div class="border-b border-gray-800 p-4">
+                    <div class="flex space-x-4">
+                        <img src="musakhan.jpg" alt="Profile" class="w-10 h-10 rounded-full">
+                        <div class="flex-1">
+                            <textarea 
+                                class="w-full bg-transparent text-xl placeholder-gray-600 focus:outline-none resize-none"
+                                placeholder="What is happening?!"
+                            ></textarea>
+                             <!-- Everyone can reply button -->
+                             <button class="inline-flex items-center px-3 py-1 rounded-full text-[#1d9bf0] hover:bg-[#1d9bf0]/10 transition-colors text-sm font-bold mb-3">
+                                <svg viewBox="0 0 24 24" class="h-4 w-4 mr-1" fill="currentColor">
+                                    <path d="M12 1.75C6.34 1.75 1.75 6.34 1.75 12S6.34 22.25 12 22.25 22.25 17.66 22.25 12 17.66 1.75 12 1.75zm-.25 10.48L10.5 17.5l-2-1.5v-3.5L7.5 14 5.03 12l2.47-2 1-1.5v3.5l1.25 1 1.25-1v-3.5L12.5 7l1.25 1v3.5l1.25 1 1.25-1v-3.5l1 1.5 2.47 2-2.47 2-1 1.5v3.5l-2 1.5-1.25-4.27z"></path>
+                                </svg>
+                                Everyone can reply
+                            </button>
+                            <div class="flex justify-between items-center mt-3 pt-3 border-t border-gray-800">
+                                <div class="flex space-x-1 text-[#1d9bf0]">
+                                    <button class="p-2 hover:bg-[#1d9bf0]/10 rounded-full">
+                                        <svg viewBox="0 0 24 24" class="h-5 w-5" fill="currentColor">
+                                            <path d="M3 5.5C3 4.119 4.119 3 5.5 3h13C19.881 3 21 4.119 21 5.5v13c0 1.381-1.119 2.5-2.5 2.5h-13C4.119 21 3 19.881 3 18.5v-13zM5.5 5c-.276 0-.5.224-.5.5v9.086l3-3 3 3 5-5 3 3V5.5c0-.276-.224-.5-.5-.5h-13zM19 15.414l-3-3-5 5-3-3-3 3V18.5c0 .276.224.5.5.5h13c.276 0 .5-.224.5-.5v-3.086zM9.75 7C8.784 7 8 7.784 8 8.75s.784 1.75 1.75 1.75 1.75-.784 1.75-1.75S10.716 7 9.75 7z"></path>
+                                        </svg>
+                                    </button>
+                                    <button class="p-2 hover:bg-[#1d9bf0]/10 rounded-full">
+                                        <svg viewBox="0 0 24 24" class="h-5 w-5" fill="currentColor">
+                                            <path d="M3 5.5C3 4.119 4.12 3 5.5 3h13C19.88 3 21 4.119 21 5.5v13c0 1.381-1.12 2.5-2.5 2.5h-13C4.12 21 3 19.881 3 18.5v-13zM5.5 5c-.28 0-.5.224-.5.5v13c0 .276.22.5.5.5h13c.28 0 .5-.224.5-.5v-13c0-.276-.22-.5-.5-.5h-13zm13 14.5c.28 0 .5-.224.5-.5v-13c0-.276-.22-.5-.5-.5h-13c-.28 0-.5.224-.5.5v13c0 .276.22.5.5.5h13z"></path>
+                                        </svg>
+                                    </button>
+                                    <button class="p-2 hover:bg-[#1d9bf0]/10 rounded-full">
+                                        <svg viewBox="0 0 24 24" class="h-5 w-5" fill="currentColor">
+                                            <path d="M6 5c-1.1 0-2 .895-2 2s.9 2 2 2 2-.895 2-2-.9-2-2-2zM2 7c0-2.209 1.79-4 4-4s4 1.791 4 4-1.79 4-4 4-4-1.791-4-4zm20 1H12V6h10v2zM6 15c-1.1 0-2 .895-2 2s.9 2 2 2 2-.895 2-2-.9-2-2-2zm-4 2c0-2.209 1.79-4 4-4s4 1.791 4 4-1.79 4-4 4-4-1.791-4-4zm20 1H12v-2h10v2zM7 7c0 .552-.45 1-1 1s-1-.448-1-1 .45-1 1-1 1 .448 1 1z"></path>
+                                        </svg>
+                                    </button>
+                                    <button class="p-2 hover:bg-[#1d9bf0]/10 rounded-full">
+                                        <svg viewBox="0 0 24 24" class="h-5 w-5" fill="currentColor">
+                                            <path d="M8 9.5C8 8.119 8.672 7 9.5 7S11 8.119 11 9.5 10.328 12 9.5 12 8 10.881 8 9.5zm6.5 2.5c.828 0 1.5-1.119 1.5-2.5S15.328 7 14.5 7 13 8.119 13 9.5s.672 2.5 1.5 2.5zM12 16c-2.224 0-3.021-2.227-3.051-2.316l-1.897.633c.05.15 1.271 3.684 4.949 3.684s4.898-3.533 4.949-3.684l-1.896-.638c-.033.095-.83 2.322-3.053 2.322zm10.25-4.001c0 5.652-4.598 10.25-10.25 10.25S1.75 17.652 1.75 12 6.348 1.75 12 1.75 22.25 6.348 22.25 12zm-2 0c0-4.549-3.701-8.25-8.25-8.25S3.75 7.451 3.75 12s3.701 8.25 8.25 8.25 8.25-3.701 8.25-8.25z"></path>
+                                        </svg>
+                                    </button>
+                                    <button class="p-2 hover:bg-[#1d9bf0]/10 rounded-full">
+                                        <svg viewBox="0 0 24 24" class="h-5 w-5" fill="currentColor">
+                                            <path d="M6 3V2h2v1h6V2h2v1h1.5C18.88 3 20 4.119 20 5.5v2h-2v-2c0-.276-.22-.5-.5-.5H16v1h-2V5H8v1H6V5H4.5c-.28 0-.5.224-.5.5v12c0 .276.22.5.5.5h3v2h-3C3.12 20 2 18.881 2 17.5v-12C2 4.119 3.12 3 4.5 3H6zm9.5 8c-2.49 0-4.5 2.015-4.5 4.5s2.01 4.5 4.5 4.5 4.5-2.015 4.5-4.5-2.01-4.5-4.5-4.5zM9 15.5C9 11.91 11.91 9 15.5 9s6.5 2.91 6.5 6.5-2.91 6.5-6.5 6.5S9 19.09 9 15.5zm5.5-2.5h2v2.086l1.71 1.707-1.42 1.414-2.29-2.293V13z"></path>
+                                        </svg>
+                                    </button>
+                                    <button class="p-2 hover:bg-[#1d9bf0]/10 rounded-full">
+                                        <svg viewBox="0 0 24 24" class="h-5 w-5" fill="currentColor">
+                                            <path d="M12 7c-1.93 0-3.5 1.57-3.5 3.5S10.07 14 12 14s3.5-1.57 3.5-3.5S13.93 7 12 7zm0 5c-.827 0-1.5-.673-1.5-1.5S11.173 9 12 9s1.5.673 1.5 1.5S12.827 12 12 12zm0-10c-4.687 0-8.5 3.813-8.5 8.5 0 5.967 7.621 11.116 7.945 11.332l.555.37.555-.37c.324-.216 7.945-5.365 7.945-11.332C20.5 5.813 16.687 2 12 2zm0 17.77c-1.665-1.241-6.5-5.196-6.5-9.27C5.5 6.916 8.416 4 12 4s6.5 2.916 6.5 6.5c0 4.073-4.835 8.028-6.5 9.27z"></path>
+                                        </svg>
+                                    </button>
+                                </div>
+                                <button class="bg-[#2c94d8] hover:bg-[#6969d3] px-4 py-1.5 rounded-full font-bold">
+                                    Post
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+              <!-- Show posts text -->
+              <div class="p-4 text-[#1d9bf0] hover:underline cursor-pointer items-center justify-center text-center border-b border-gray-700">
+                Show 735 posts
+            </div>
+            <div class="pb-16">
+                <!-- Tweet -->
+                <article class="p-4 border-b border-gray-700 hover:bg-white/[0.03] cursor-pointer">
+                    <div class="flex space-x-3">
+                        <img src="https://picsum.photos/48/48?random=2" alt="Elon Musk" class="w-12 h-12 rounded-full">
+                        <div class="flex-grow">
+                            <div class="flex items-center space-x-1">
+                                <span class="font-bold hover:underline">Elon Musk</span>
+                                <svg viewBox="0 0 24 24" class="h-5 w-5 text-[#1d9bf0]" fill="currentColor">
+                                    <path d="M22.25 12c0-1.43-.88-2.67-2.19-3.34.46-1.39.2-2.9-.81-3.91s-2.52-1.27-3.91-.81c-.66-1.31-1.91-2.19-3.34-2.19s-2.67.88-3.33 2.19c-1.4-.46-2.91-.2-3.92.81s-1.26 2.52-.8 3.91c-1.31.67-2.2 1.91-2.2 3.34s.89 2.67 2.2 3.34c-.46 1.39-.21 2.9.8 3.91s2.52 1.26 3.91.81c.67 1.31 1.91 2.19 3.34 2.19s2.68-.88 3.34-2.19c1.39.45 2.9.2 3.91-.81s1.27-2.52.81-3.91c1.31-.67 2.19-1.91 2.19-3.34zm-11.71 4.2L6.8 12.46l1.41-1.42 2.26 2.26 4.8-5.23 1.47 1.36-6.2 6.77z"></path>
+                                </svg>
+                                <span class="text-gray-500">@elonmusk · 1h</span>
+                            </div>
+                            <p class="mt-2">Dogecoin to the moon!</p>
+                            <div class="mt-3 rounded-2xl overflow-hidden">
+                                <img src="https://picsum.photos/600/400?random=1" alt="Snow Leopard" class="w-full h-auto">
+                            </div>
+                            <!-- Tweet Actions -->
+                            <div class="flex justify-between mt-4 max-w-md text-gray-500">
+                                <button class="flex items-center space-x-2 group">
+                                    <div class="p-2 rounded-full group-hover:bg-[#1d9bf0]/10 group-hover:text-[#1d9bf0]">
+                                        <svg viewBox="0 0 24 24" class="h-5 w-5" fill="currentColor">
+                                            <path d="M1.751 10c0-4.42 3.584-8 8.005-8h4.366c4.49 0 8.129 3.64 8.129 8.13 0 2.96-1.607 5.68-4.196 7.11l-8.054 4.46v-3.69h-.067c-4.49.1-8.183-3.51-8.183-8.01zm8.005-6c-3.317 0-6.005 2.69-6.005 6 0 3.37 2.77 6.08 6.138 6.01l.351-.01h1.761v2.3l5.087-2.81c1.951-1.08 3.163-3.13 3.163-5.36 0-3.39-2.744-6.13-6.129-6.13H9.756z"/>
+                                        </svg>
+                                    </div>
+                                    <span>100K</span>
+                                </button>
+                                <button class="flex items-center space-x-2 group">
+                                    <div class="p-2 rounded-full group-hover:bg-green-500/10 group-hover:text-green-500">
+                                        <svg viewBox="0 0 24 24" class="h-5 w-5" fill="currentColor">
+                                            <path d="M4.5 3.88l4.432 4.14-1.364 1.46L5.5 7.55V16c0 1.1.896 2 2 2H13v2H7.5c-2.209 0-4-1.79-4-4V7.55L1.432 9.48.068 8.02 4.5 3.88zM16.5 6H11V4h5.5c2.209 0 4 1.79 4 4v8.45l2.068-1.93 1.364 1.46-4.432 4.14-4.432-4.14 1.364-1.46 2.068 1.93V8c0-1.1-.896-2-2-2z"/>
+                                        </svg>
+                                    </div>
+                                    <span>20K</span>
+                                </button>
+                                <button class="flex items-center space-x-2 group">
+                                    <div class="p-2 rounded-full group-hover:bg-pink-500/10 group-hover:text-pink-500">
+                                        <svg viewBox="0 0 24 24" class="h-5 w-5" fill="currentColor">
+                                            <path d="M16.697 5.5c-1.222-.06-2.679.51-3.89 2.16l-.805 1.09-.806-1.09C9.984 6.01 8.526 5.44 7.304 5.5c-1.243.07-2.349.78-2.91 1.91-.552 1.12-.633 2.78.479 4.82 1.074 1.97 3.257 4.27 7.129 6.61 3.87-2.34 6.052-4.64 7.126-6.61 1.111-2.04 1.03-3.7.477-4.82-.561-1.13-1.666-1.84-2.908-1.91zm4.187 7.69c-1.351 2.48-4.001 5.12-8.379 7.67l-.503.3-.504-.3c-4.379-2.55-7.029-5.19-8.382-7.67-1.36-2.5-1.41-4.86-.514-6.67.887-1.79 2.647-2.91 4.601-3.01 1.651-.09 3.368.56 4.798 2.01 1.429-1.45 3.146-2.1 4.796-2.01 1.954.1 3.714 1.22 4.601 3.01.896 1.81.846 4.17-.514 6.67z"/>
+                                        </svg>
+                                    </div>
+                                    <span>50K</span>
+                                </button>
+                                <button class="flex items-center space-x-2 group">
+                                    <div class="p-2 rounded-full group-hover:bg-[#1d9bf0]/10 group-hover:text-[#1d9bf0]">
+                                        <svg viewBox="0 0 24 24" class="h-5 w-5" fill="currentColor">
+                                            <path d="M8.75 21V3h2v18h-2zM18 21V8.5h2V21h-2zM4 21l.004-10h2L6 21H4zm9.248 0v-7h2v7h-2z"/>
+                                        </svg>
+                                    </div>
+                                    <span>1M</span>
+                                </button>
+                                <button class="p-2 rounded-full hover:bg-[#1d9bf0]/10 hover:text-[#1d9bf0]">
+                                    <svg viewBox="0 0 24 24" class="h-5 w-5" fill="currentColor">
+                                        <path d="M12 2.59l5.7 5.7-1.41 1.42L13 6.41V16h-2V6.41l-3.3 3.3-1.41-1.42L12 2.59zM21 15l-.02 3.51c0 1.38-1.12 2.49-2.5 2.49H5.5C4.11 21 3 19.88 3 18.5V15h2v3.5c0 .28.22.5.5.5h12.98c.28 0 .5-.22.5-.5L19 15h2z"/>
+                                    </svg>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+    
+                <!-- Video Post -->
+    <article class="p-4 border-b border-gray-700 hover:bg-white/[0.03] cursor-pointer">
+        <div class="flex space-x-3">
+            <img src="https://picsum.photos/48/48?random=1" alt="NASA" class="w-12 h-12 rounded-full">
+            <div class="flex-grow">
+                <div class="flex items-center space-x-1">
+                    <span class="font-bold hover:underline">NASA</span>
+                    <svg viewBox="0 0 24 24" class="h-5 w-5 text-[#1d9bf0]" fill="currentColor">
+                        <path d="M22.25 12c0-1.43-.88-2.67-2.19-3.34.46-1.39.2-2.9-.81-3.91s-2.52-1.27-3.91-.81c-.66-1.31-1.91-2.19-3.34-2.19s-2.67.88-3.33 2.19c-1.4-.46-2.91-.2-3.92.81s-1.26 2.52-.8 3.91c-1.31.67-2.2 1.91-2.2 3.34s.89 2.67 2.2 3.34c-.46 1.39-.21 2.9.8 3.91s2.52 1.26 3.91.81c.67 1.31 1.91 2.19 3.34 2.19s2.68-.88 3.34-2.19c1.39.45 2.9.2 3.91-.81s1.27-2.52.81-3.91c1.31-.67 2.19-1.91 2.19-3.34zm-11.71 4.2L6.8 12.46l1.41-1.42 2.26 2.26 4.8-5.23 1.47 1.36-6.2 6.77z"></path>
+                    </svg>
+                    <span class="text-gray-500">@NASA · 2h</span>
+                </div>
+                <p class="mt-2">Incredible footage from the James Webb Space Telescope reveals new details about distant galaxies.</p>
+                <div class="mt-3 rounded-2xl overflow-hidden">
+                    <video controls class="w-full">
+                        <source src="https://www.w3schools.com/html/mov_bbb.mp4" type="video/mp4">
+                        Your browser does not support the video tag.
+                    </video>
+                </div>
+                <!-- Tweet Actions -->
+                <div class="flex justify-between mt-4 max-w-md text-gray-500">
+                    <button class="flex items-center space-x-2 group">
+                        <div class="p-2 rounded-full group-hover:bg-[#1d9bf0]/10 group-hover:text-[#1d9bf0]">
+                            <svg viewBox="0 0 24 24" class="h-5 w-5" fill="currentColor">
+                                <path d="M1.751 10c0-4.42 3.584-8 8.005-8h4.366c4.49 0 8.129 3.64 8.129 8.13 0 2.96-1.607 5.68-4.196 7.11l-8.054 4.46v-3.69h-.067c-4.49.1-8.183-3.51-8.183-8.01zm8.005-6c-3.317 0-6.005 2.69-6.005 6 0 3.37 2.77 6.08 6.138 6.01l.351-.01h1.761v2.3l5.087-2.81c1.951-1.08 3.163-3.13 3.163-5.36 0-3.39-2.744-6.13-6.129-6.13H9.756z"/>
+                            </svg>
+                        </div>
+                        <span>3.2K</span>
+                    </button>
+                    <button class="flex items-center space-x-2 group">
+                        <div class="p-2 rounded-full group-hover:bg-green-500/10 group-hover:text-green-500">
+                            <svg viewBox="0 0 24 24" class="h-5 w-5" fill="currentColor">
+                                <path d="M4.5 3.88l4.432 4.14-1.364 1.46L5.5 7.55V16c0 1.1.896 2 2 2H13v2H7.5c-2.209 0-4-1.79-4-4V7.55L1.432 9.48.068 8.02 4.5 3.88zM16.5 6H11V4h5.5c2.209 0 4 1.79 4 4v8.45l2.068-1.93 1.364 1.46-4.432 4.14-4.432-4.14 1.364-1.46 2.068 1.93V8c0-1.1-.896-2-2-2z"/>
+                            </svg>
+                        </div>
+                        <span>12.5K</span>
+                    </button>
+                    <button class="flex items-center space-x-2 group">
+                        <div class="p-2 rounded-full group-hover:bg-pink-500/10 group-hover:text-pink-500">
+                            <svg viewBox="0 0 24 24" class="h-5 w-5" fill="currentColor">
+                                <path d="M16.697 5.5c-1.222-.06-2.679.51-3.89 2.16l-.805 1.09-.806-1.09C9.984 6.01 8.526 5.44 7.304 5.5c-1.243.07-2.349.78-2.91 1.91-.552 1.12-.633 2.78.479 4.82 1.074 1.97 3.257 4.27 7.129 6.61 3.87-2.34 6.052-4.64 7.126-6.61 1.111-2.04 1.03-3.7.477-4.82-.561-1.13-1.666-1.84-2.908-1.91zm4.187 7.69c-1.351 2.48-4.001 5.12-8.379 7.67l-.503.3-.504-.3c-4.379-2.55-7.029-5.19-8.382-7.67-1.36-2.5-1.41-4.86-.514-6.67.887-1.79 2.647-2.91 4.601-3.01 1.651-.09 3.368.56 4.798 2.01 1.429-1.45 3.146-2.1 4.796-2.01 1.954.1 3.714 1.22 4.601 3.01.896 1.81.846 4.17-.514 6.67z"/>
+                            </svg>
+                        </div>
+                        <span>148K</span>
+                    </button>
+                    <button class="flex items-center space-x-2 group">
+                        <div class="p-2 rounded-full group-hover:bg-[#1d9bf0]/10 group-hover:text-[#1d9bf0]">
+                            <svg viewBox="0 0 24 24" class="h-5 w-5" fill="currentColor">
+                                <path d="M8.75 21V3h2v18h-2zM18 21V8.5h2V21h-2zM4 21l.004-10h2L6 21H4zm9.248 0v-7h2v7h-2z"/>
+                            </svg>
+                        </div>
+                        <span>1.2M</span>
+                    </button>
+                    <button class="p-2 rounded-full hover:bg-[#1d9bf0]/10 hover:text-[#1d9bf0]">
+                        <svg viewBox="0 0 24 24" class="h-5 w-5" fill="currentColor">
+                            <path d="M12 2.59l5.7 5.7-1.41 1.42L13 6.41V16h-2V6.41l-3.3 3.3-1.41-1.42L12 2.59zM21 15l-.02 3.51c0 1.38-1.12 2.49-2.5 2.49H5.5C4.11 21 3 19.88 3 18.5V15h2v3.5c0 .28.22.5.5.5h12.98c.28 0 .5-.22.5-.5L19 15h2z"/>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </article>
+    
+    <!-- Image Post -->
+    <article class="p-4 border-b border-gray-700 hover:bg-white/[0.03] cursor-pointer">
+        <div class="flex space-x-3">
+            <img src="https://picsum.photos/48/48?random=2" alt="National Geographic" class="w-12 h-12 rounded-full">
+            <div class="flex-grow">
+                <div class="flex items-center space-x-1">
+                    <span class="font-bold hover:underline">National Geographic</span>
+                    <svg viewBox="0 0 24 24" class="h-5 w-5 text-[#1d9bf0]" fill="currentColor">
+                        <path d="M22.25 12c0-1.43-.88-2.67-2.19-3.34.46-1.39.2-2.9-.81-3.91s-2.52-1.27-3.91-.81c-.66-1.31-1.91-2.19-3.34-2.19s-2.67.88-3.33 2.19c-1.4-.46-2.91-.2-3.92.81s-1.26 2.52-.8 3.91c-1.31.67-2.2 1.91-2.2 3.34s.89 2.67 2.2 3.34c-.46 1.39-.21 2.9.8 3.91s2.52 1.26 3.91.81c.67 1.31 1.91 2.19 3.34 2.19s2.68-.88 3.34-2.19c1.39.45 2.9.2 3.91-.81s1.27-2.52.81-3.91c1.31-.67 2.19-1.91 2.19-3.34zm-11.71 4.2L6.8 12.46l1.41-1.42 2.26 2.26 4.8-5.23 1.47 1.36-6.2 6.77z"></path>
+                    </svg>
+                    <span class="text-gray-500">@NatGeo · 5h</span>
+                </div>
+                <p class="mt-2">A rare snow leopard spotted in the Himalayas. These elusive cats are masters of camouflage.</p>
+                <div class="mt-3 rounded-2xl overflow-hidden">
+                    <img src="https://picsum.photos/600/400?random=1" alt="Snow Leopard" class="w-full h-auto">
+                </div>
+                <!-- Tweet Actions -->
+                <div class="flex justify-between mt-4 max-w-md text-gray-500">
+                    <button class="flex items-center space-x-2 group">
+                        <div class="p-2 rounded-full group-hover:bg-[#1d9bf0]/10 group-hover:text-[#1d9bf0]">
+                            <svg viewBox="0 0 24 24" class="h-5 w-5" fill="currentColor">
+                                <path d="M1.751 10c0-4.42 3.584-8 8.005-8h4.366c4.49 0 8.129 3.64 8.129 8.13 0 2.96-1.607 5.68-4.196 7.11l-8.054 4.46v-3.69h-.067c-4.49.1-8.183-3.51-8.183-8.01zm8.005-6c-3.317 0-6.005 2.69-6.005 6 0 3.37 2.77 6.08 6.138 6.01l.351-.01h1.761v2.3l5.087-2.81c1.951-1.08 3.163-3.13 3.163-5.36 0-3.39-2.744-6.13-6.129-6.13H9.756z"/>
+                            </svg>
+                        </div>
+                        <span>2.8K</span>
+                    </button>
+                    <button class="flex items-center space-x-2 group">
+                        <div class="p-2 rounded-full group-hover:bg-green-500/10 group-hover:text-green-500">
+                            <svg viewBox="0 0 24 24" class="h-5 w-5" fill="currentColor">
+                                <path d="M4.5 3.88l4.432 4.14-1.364 1.46L5.5 7.55V16c0 1.1.896 2 2 2H13v2H7.5c-2.209 0-4-1.79-4-4V7.55L1.432 9.48.068 8.02 4.5 3.88zM16.5 6H11V4h5.5c2.209 0 4 1.79 4 4v8.45l2.068-1.93 1.364 1.46-4.432 4.14-4.432-4.14 1.364-1.46 2.068 1.93V8c0-1.1-.896-2-2-2z"/>
+                            </svg>
+                        </div>
+                        <span>15.3K</span>
+                    </button>
+                    <button class="flex items-center space-x-2 group">
+                        <div class="p-2 rounded-full group-hover:bg-pink-500/10 group-hover:text-pink-500">
+                            <svg viewBox="0 0 24 24" class="h-5 w-5" fill="currentColor">
+                                <path d="M16.697 5.5c-1.222-.06-2.679.51-3.89 2.16l-.805 1.09-.806-1.09C9.984 6.01 8.526 5.44 7.304 5.5c-1.243.07-2.349.78-2.91 1.91-.552 1.12-.633 2.78.479 4.82 1.074 1.97 3.257 4.27 7.129 6.61 3.87-2.34 6.052-4.64 7.126-6.61 1.111-2.04 1.03-3.7.477-4.82-.561-1.13-1.666-1.84-2.908-1.91zm4.187 7.69c-1.351 2.48-4.001 5.12-8.379 7.67l-.503.3-.504-.3c-4.379-2.55-7.029-5.19-8.382-7.67-1.36-2.5-1.41-4.86-.514-6.67.887-1.79 2.647-2.91 4.601-3.01 1.651-.09 3.368.56 4.798 2.01 1.429-1.45 3.146-2.1 4.796-2.01 1.954.1 3.714 1.22 4.601 3.01.896 1.81.846 4.17-.514 6.67z"/>
+                            </svg>
+                        </div>
+                        <span>92.1K</span>
+                    </button>
+                    <button class="flex items-center space-x-2 group">
+                        <div class="p-2 rounded-full group-hover:bg-[#1d9bf0]/10 group-hover:text-[#1d9bf0]">
+                            <svg viewBox="0 0 24 24" class="h-5 w-5" fill="currentColor">
+                                <path d="M8.75 21V3h2v18h-2zM18 21V8.5h2V21h-2zM4 21l.004-10h2L6 21H4zm9.248 0v-7h2v7h-2z"/>
+                            </svg>
+                        </div>
+                        <span>892K</span>
+                    </button>
+                    <button class="p-2 rounded-full hover:bg-[#1d9bf0]/10 hover:text-[#1d9bf0]">
+                        <svg viewBox="0 0 24 24" class="h-5 w-5" fill="currentColor">
+                            <path d="M12 2.59l5.7 5.7-1.41 1.42L13 6.41V16h-2V6.41l-3.3 3.3-1.41-1.42L12 2.59zM21 15l-.02 3.51c0 1.38-1.12 2.49-2.5 2.49H5.5C4.11 21 3 19.88 3 18.5V15h2v3.5c0 .28.22.5.5.5h12.98c.28 0 .5-.22.5-.5L19 15h2z"/>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </article>
+            </div>
+        </div>
+
+        <!-- Right Sidebar -->
+        <div class="fixed top-0 right-[calc(50%-700px)] w-[350px] h-screen">
+            <div class="pl-8 h-full hide-scrollbar overflow-y-auto">
+                <!-- Search -->
+                <div class="sticky top-0 bg-black/80 backdrop-blur-md z-10 pt-2 pb-3">
+                    <div class="relative">
+                        <svg viewBox="0 0 24 24" class="h-5 w-5 absolute left-3 top-3 text-gray-500" fill="currentColor">
+                            <path d="M10.25 3.75c-3.59 0-6.5 2.91-6.5 6.5s2.91 6.5 6.5 6.5c1.795 0 3.419-.726 4.596-1.904 1.178-1.177 1.904-2.801 1.904-4.596 0-3.59-2.91-6.5-6.5-6.5zm-8.5 6.5c0-4.694 3.806-8.5 8.5-8.5s8.5 3.806 8.5 8.5c0 1.986-.682 3.815-1.824 5.262l4.781 4.781-1.414 1.414-4.781-4.781c-1.447 1.142-3.276 1.824-5.262 1.824-4.694 0-8.5-3.806-8.5-8.5z"/>
+                        </svg>
+                        <input 
+                            type="text" 
+                            placeholder="Search" 
+                            class="w-full bg-[#202327] rounded-full py-2 pl-12 pr-4 text-white placeholder-gray-500 focus:outline-none focus:ring-1 focus:ring-[#1d9bf0] focus:bg-black"
+                        >
+                    </div>
+                </div>
+
+                <!-- Premium Subscribe -->
+                <div class="mb-4">
+                    <div class="bg-[#16181c] rounded-2xl p-4">
+                        <h2 class="text-xl font-bold mb-2">Subscribe to Premium</h2>
+                        <p class="text-[15px] text-gray-200 mb-3">Subscribe to unlock new features and if eligible, receive a share of ads revenue.</p>
+                        <button class="bg-[#1d9bf0] text-white rounded-full px-4 py-2 font-bold hover:bg-[#1a8cd8] transition duration-200">
+                            Subscribe
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Who to follow -->
+                <div class="mb-4">
+                    <div class="bg-[#16181c] rounded-2xl">
+                        <h2 class="text-xl font-bold p-4">Who to follow</h2>
+                        <div>
+                            <!-- User suggestions -->
+                            <div class="px-4 py-3 hover:bg-white/[0.03] transition-colors cursor-pointer flex items-center justify-between">
+                                <div class="flex items-center">
+                                    <img src="https://picsum.photos/40/40" alt="Geert Wilders" class="w-10 h-10 rounded-full">
+                                    <div class="ml-3">
+                                        <div class="font-bold text-[15px] flex items-center">
+                                            Geert Wilders
+                                            <svg viewBox="0 0 24 24" class="h-5 w-5 ml-1 text-[#1d9bf0]" fill="currentColor">
+                                                <path d="M22.25 12c0-1.43-.88-2.67-2.19-3.34.46-1.39.2-2.9-.81-3.91s-2.52-1.27-3.91-.81c-.66-1.31-1.91-2.19-3.34-2.19s-2.67.88-3.33 2.19c-1.4-.46-2.91-.2-3.92.81s-1.26 2.52-.8 3.91c-1.31.67-2.2 1.91-2.2 3.34s.89 2.67 2.2 3.34c-.46 1.39-.21 2.9.8 3.91s2.52 1.26 3.91.81c.67 1.31 1.91 2.19 3.34 2.19s2.68-.88 3.34-2.19c1.39.45 2.9.2 3.91-.81s1.27-2.52.81-3.91c1.31-.67 2.19-1.91 2.19-3.34zm-11.71 4.2L6.8 12.46l1.41-1.42 2.26 2.26 4.8-5.23 1.47 1.36-6.2 6.77z"/>
+                                            </svg>
+                                        </div>
+                                        <div class="text-gray-500 text-[15px]">@geertwilderspvv</div>
+                                    </div>
+                                </div>
+                                <button class="bg-white text-black px-4 py-1.5 rounded-full font-bold text-sm hover:bg-[#e6e6e6] transition duration-200">
+                                    Follow
+                                </button>
+                            </div>
+                            <div class="px-4 py-3 hover:bg-white/[0.03] transition-colors cursor-pointer flex items-center justify-between">
+                                <div class="flex items-center">
+                                    <img src="https://picsum.photos/40/40" alt="Geert Wilders" class="w-10 h-10 rounded-full">
+                                    <div class="ml-3">
+                                        <div class="font-bold text-[15px] flex items-center">
+                                            Bill Gates
+                                            <svg viewBox="0 0 24 24" class="h-5 w-5 ml-1 text-[#1d9bf0]" fill="currentColor">
+                                                <path d="M22.25 12c0-1.43-.88-2.67-2.19-3.34.46-1.39.2-2.9-.81-3.91s-2.52-1.27-3.91-.81c-.66-1.31-1.91-2.19-3.34-2.19s-2.67.88-3.33 2.19c-1.4-.46-2.91-.2-3.92.81s-1.26 2.52-.8 3.91c-1.31.67-2.2 1.91-2.2 3.34s.89 2.67 2.2 3.34c-.46 1.39-.21 2.9.8 3.91s2.52 1.26 3.91.81c.67 1.31 1.91 2.19 3.34 2.19s2.68-.88 3.34-2.19c1.39.45 2.9.2 3.91-.81s1.27-2.52.81-3.91c1.31-.67 2.19-1.91 2.19-3.34zm-11.71 4.2L6.8 12.46l1.41-1.42 2.26 2.26 4.8-5.23 1.47 1.36-6.2 6.77z"/>
+                                            </svg>
+                                        </div>
+                                        <div class="text-gray-500 text-[15px]">@billgatesmicrosoft</div>
+                                    </div>
+                                </div>
+                                <button class="bg-white text-black px-4 py-1.5 rounded-full font-bold text-sm hover:bg-[#e6e6e6] transition duration-200">
+                                    Follow
+                                </button>
+                            </div>
+                            <!-- More user suggestions -->
+                            <div class="px-4 py-3 hover:bg-white/[0.03] transition-colors cursor-pointer flex items-center justify-between">
+                                <div class="flex items-center">
+                                    <img src="https://picsum.photos/41/41" alt="ESPN" class="w-10 h-10 rounded-full">
+                                    <div class="ml-3">
+                                        <div class="font-bold text-[15px] flex items-center">
+                                            ESPN
+                                            <svg viewBox="0 0 24 24" class="h-5 w-5 ml-1 text-[#1d9bf0]" fill="currentColor">
+                                                <path d="M22.25 12c0-1.43-.88-2.67-2.19-3.34.46-1.39.2-2.9-.81-3.91s-2.52-1.27-3.91-.81c-.66-1.31-1.91-2.19-3.34-2.19s-2.67.88-3.33 2.19c-1.4-.46-2.91-.2-3.92.81s-1.26 2.52-.8 3.91c-1.31.67-2.2 1.91-2.2 3.34s.89 2.67 2.2 3.34c-.46 1.39-.21 2.9.8 3.91s2.52 1.26 3.91.81c.67 1.31 1.91 2.19 3.34 2.19s2.68-.88 3.34-2.19c1.39.45 2.9.2 3.91-.81s1.27-2.52.81-3.91c1.31-.67 2.19-1.91 2.19-3.34zm-11.71 4.2L6.8 12.46l1.41-1.42 2.26 2.26 4.8-5.23 1.47 1.36-6.2 6.77z"/>
+                                            </svg>
+                                        </div>
+                                        <div class="text-gray-500 text-[15px]">@espn</div>
+                                    </div>
+                                </div>
+                                <button class="bg-white text-black px-4 py-1.5 rounded-full font-bold text-sm hover:bg-[#e6e6e6] transition duration-200">
+                                    Follow
+                                </button>
+                            </div>
+                        </div>
+                        <a href="#" class="block p-4 text-[#1d9bf0] text-[15px] hover:bg-white/[0.03] rounded-b-2xl transition-colors">
+                            Show more
+                        </a>
+                    </div>
+                </div>
+
+                <!-- What's happening -->
+                <div class="mb-4">
+                    <div class="bg-[#16181c] rounded-2xl">
+                        <h2 class="text-xl font-bold p-4">What's happening</h2>
+                        <div>
+                            <div class="px-4 py-3 hover:bg-white/[0.03] transition-colors cursor-pointer">
+                                <div class="flex items-center">
+                                    <img src="https://picsum.photos/43/43" alt="Khloé in Wonder Land" class="w-12 h-12 rounded-lg">
+                                    <div class="ml-3">
+                                        <div class="text-[13px] text-gray-500">Entertainment · LIVE</div>
+                                        <div class="font-bold text-[15px]">Khloé in Wonder Land</div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="px-4 py-3 hover:bg-white/[0.03] transition-colors cursor-pointer">
+                                <div class="text-[13px] text-gray-500">Trending in Pakistan</div>
+                                <div class="font-bold text-[15px]">Cybertruck</div>
+                                <div class="text-[13px] text-gray-500">52M posts</div>
+                            </div>
+                            <div class="px-4 py-3 hover:bg-white/[0.03] transition-colors cursor-pointer">
+                                <div class="text-[13px] text-gray-500">Trending in Netherlands</div>
+                                <div class="font-bold text-[15px]">software</div>
+                                <div class="text-[13px] text-gray-500">52M posts</div>
+                            </div>
+                        </div>
+                        <a href="#" class="block p-4 text-[#1d9bf0] text-[15px] hover:bg-white/[0.03] rounded-b-2xl transition-colors">
+                            Show more
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Footer -->
+                <footer class="text-[13px] text-gray-500 pb-4">
+                    <nav class="flex flex-wrap gap-2">
+                        <a href="#" class="hover:underline">Terms of Service</a>
+                        <a href="#" class="hover:underline">Privacy Policy</a>
+                        <a href="#" class="hover:underline">Cookie Policy</a>
+                        <a href="#" class="hover:underline">Accessibility</a>
+                        <a href="#" class="hover:underline">Ads info</a>
+                        <button class="hover:underline inline-flex items-center">
+                            More
+                            <svg viewBox="0 0 24 24" class="h-4 w-4 ml-1" fill="currentColor">
+                                <path d="M3 12c0-1.1.9-2 2-2s2 .9 2 2-.9 2-2 2-2-.9-2-2zm9 2c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2zm7 0c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2z"></path>
+                            </svg>
+                        </button>
+                    </nav>
+                    <div class="mt-2">© 2025 X Corp.</div>
+                </footer>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
